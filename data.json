@@ -1,0 +1,99 @@
+{
+  "categoryCodes": {
+    "Surface Finishes": "SF",
+    "Architectural Textures": "AT",
+    "Structural Materials": "SM"
+  },
+  "products": [
+    {
+      "id": "sf-001",
+      "name": "Natural Veneer",
+      "category": "Surface Finishes",
+      "usp": "Authentic timber grain profiles bonded under controlled vacuum pressure for seamless integration with contemporary cabinetry systems.",
+      "image": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "sf-002",
+      "name": "High-Pressure Laminate",
+      "category": "Surface Finishes",
+      "usp": "Thermally fused multi-layer composites engineered for extreme abrasion resistance and UV-stable color permanence across commercial environments.",
+      "image": "https://images.unsplash.com/photo-1617791160536-598cf32026fb?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "sf-003",
+      "name": "PVC Laminate-90°",
+      "category": "Surface Finishes",
+      "usp": "Our signature zero-radius technology — wraps flawlessly around absolute right angles without cracking, splitting, or visible edge transitions.",
+      "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 2,
+      "rowSpan": 2
+    },
+    {
+      "id": "sf-004",
+      "name": "High-Gloss Acrylic",
+      "category": "Surface Finishes",
+      "usp": "Mirror-finish acrylic sheets with anti-fingerprint nano-coating — delivering showroom-grade reflectivity that resists daily wear patterns.",
+      "image": "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "at-001",
+      "name": "Designer Louvers",
+      "category": "Architectural Textures",
+      "usp": "Precision-milled vertical and horizontal blade systems creating dynamic light filtration and acoustic modulation for spatial depth.",
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "at-002",
+      "name": "Charcoal Panels",
+      "category": "Architectural Textures",
+      "usp": "Carbon-infused textured wall systems with deep matte absorption — engineered for high-contrast feature walls in luxury residential and hospitality.",
+      "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 2,
+      "rowSpan": 1
+    },
+    {
+      "id": "sm-001",
+      "name": "Architectural Plywood",
+      "category": "Structural Materials",
+      "usp": "Marine-grade multi-ply structural cores with calibrated thickness tolerance of ±0.2mm — the foundation beneath every precision surface.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "sm-002",
+      "name": "Premium Flush Doors",
+      "category": "Structural Materials",
+      "usp": "Zero-gap engineered door blanks with integrated edge-banding channels — ready for direct PVC laminate wrapping without secondary processing.",
+      "image": "https://images.unsplash.com/photo-1600573472556-e636c2acda9e?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "sm-003",
+      "name": "Engineered Frames",
+      "category": "Structural Materials",
+      "usp": "Load-bearing frame profiles precision-cut to architectural specifications with integrated concealed hardware mounting channels.",
+      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    },
+    {
+      "id": "sm-004",
+      "name": "Precision Hardware",
+      "category": "Structural Materials",
+      "usp": "German-engineered concealed hinges, soft-close mechanisms, and alignment systems calibrated for millimeter-perfect installations.",
+      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80&auto=format&fit=crop",
+      "colSpan": 1,
+      "rowSpan": 1
+    }
+  ]
+}

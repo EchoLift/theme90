@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Theme 90° — Ultra-Premium Interior Surface Engineering</title>
+  <meta name="description" content="The Theme 90° specializes in ultra-premium surface finishes and structural cores for luxury architects. PVC laminates that wrap flawlessly around absolute right angles." />
+  <meta name="keywords" content="interior design, PVC laminate, architectural plywood, premium flush doors, high-pressure laminate, luxury surfaces" />
+  <meta property="og:title" content="The Theme 90° — An Interior Designing Store" />
+  <meta property="og:description" content="Ultra-premium surface finishes and structural cores for luxury architects." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles (regular CSS — no Tailwind processing needed) -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Tailwind theme tokens (MUST be inline for the v4 browser CDN) -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-void: #0d0d0d;
+      --color-void-deep: #000000;
+      --color-void-surface: #111111;
+      --color-void-card: #0a0a0a;
+      --color-line: rgba(255, 255, 255, 0.08);
+      --color-line-strong: rgba(255, 255, 255, 0.15);
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #888888;
+      --color-text-tertiary: #555555;
+      --color-accent: #e0e0e0;
+      --font-family-sans: 'Inter', system-ui, sans-serif;
+      --font-family-mono: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+
+<body class="bg-void-deep">
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- NAVIGATION -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <nav id="nav-main" class="fixed top-0 left-0 w-full z-50 border-b border-white/[0.08] bg-void-deep/80 backdrop-blur-xl">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" id="nav-logo" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 border border-white/30 relative flex items-center justify-center group-hover:border-white/60 transition-colors duration-300">
+          <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/60"></div>
+          <span class="text-[10px] font-mono font-medium tracking-widest text-white">90</span>
+        </div>
+        <div class="sm:block">
+          <span class="text-sm font-semibold tracking-[0.12em] uppercase text-white">The Theme</span>
+          <span class="text-sm font-light tracking-[0.12em] text-white/70 ml-1">90°</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#inventory" class="nav-link text-xs tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors duration-300">Materials</a>
+        <a href="#contact" id="nav-cta" class="text-xs tracking-[0.15em] uppercase px-5 py-2 border border-white/20 text-white/90 hover:text-white hover:border-white/50 hover:shadow-[4px_4px_0px_rgba(255,255,255,0.3)] transition-all duration-300">
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus:outline-none z-50 relative">
+        <span class="w-6 h-px bg-white transition-transform duration-300 origin-center"></span>
+        <span class="w-6 h-px bg-white transition-opacity duration-300"></span>
+        <span class="w-6 h-px bg-white transition-transform duration-300 origin-center"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 bg-void-deep/95 backdrop-blur-2xl z-40 hidden flex-col items-center justify-center gap-8 pt-16">
+    <a href="#inventory" class="mobile-nav-link text-lg tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors duration-300">Materials</a>
+    <a href="#contact" class="mobile-nav-link text-lg tracking-[0.15em] uppercase px-8 py-4 border border-white/20 text-white/90 hover:text-white hover:border-white/50 transition-colors duration-300">
+      Contact
+    </a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- HERO SECTION -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-[100dvh] flex items-center border-b border-white/[0.08] overflow-hidden">
+    <!-- DotGrid Canvas Container -->
+    <div id="dot-grid-container" class="absolute inset-0 w-full h-full pointer-events-none z-0">
+      <canvas id="dot-grid-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    </div>
+
+    <!-- Grid overlay lines -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-[20%] left-0 w-full h-px bg-white/[0.04]"></div>
+      <div class="absolute top-[80%] left-0 w-full h-px bg-white/[0.04]"></div>
+      <div class="absolute top-0 left-[25%] w-px h-full bg-white/[0.04] hidden lg:block"></div>
+      <div class="absolute top-0 left-[50%] w-px h-full bg-white/[0.04]"></div>
+      <div class="absolute top-0 left-[75%] w-px h-full bg-white/[0.04] hidden lg:block"></div>
+    </div>
+
+    <div class="relative max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 w-full pt-24 pb-16 lg:pt-0 lg:pb-0">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-[100dvh]">
+
+        <!-- LEFT: Typography -->
+        <div class="relative z-10 lg:pr-16 xl:pr-24">
+          <!-- Section label -->
+          <div class="section-label mb-8 anim-slideup" style="animation-delay: 0.1s">
+            <span class="inline-block w-8 h-px bg-white/60 mr-3 align-middle"></span>
+            Est. 2024 — Precision Surface Engineering
+          </div>
+
+          <!-- Main headline -->
+          <h1 class="text-[clamp(2.5rem,6vw,5.5rem)] font-black leading-[0.92] tracking-[-0.03em] uppercase anim-slideup" style="animation-delay: 0.25s">
+            <span class="block text-white">Zero</span>
+            <span class="block text-white">Radius</span>
+            <span class="block text-white/90">Edge<span class="degree-accent">°</span></span>
+          </h1>
+
+          <!-- Divider -->
+          <div class="my-8 h-px bg-white/15 w-full max-w-[280px] anim-line" style="animation-delay: 0.6s"></div>
+
+          <!-- Sub-copy -->
+          <p class="text-sm md:text-base leading-relaxed text-white/70 max-w-md font-light tracking-wide anim-slideup" style="animation-delay: 0.5s">
+            Engineered PVC laminates that wrap flawlessly around an absolute right angle — no cracking, no edge lines, no compromise. Surface technology calibrated for architects who design in perpendiculars.
+          </p>
+
+          <!-- CTA Row -->
+          <div class="flex flex-wrap items-center gap-4 mt-10 anim-slideup" style="animation-delay: 0.7s">
+            <a href="#inventory" id="hero-cta-primary" class="btn-submit inline-block px-8 py-4 border border-white/30 text-xs tracking-[0.2em] uppercase text-white font-medium">
+              Explore Materials
+            </a>
+            <a href="#contact" id="hero-cta-secondary" class="inline-block px-8 py-4 text-xs tracking-[0.2em] uppercase text-white/60 hover:text-white/90 transition-colors duration-300 font-medium">
+              Contact Us →
+            </a>
+          </div>
+
+          <!-- Technical specs row -->
+          <div class="grid grid-cols-3 gap-0 mt-16 border-t border-white/[0.08] anim-fadein" style="animation-delay: 1s">
+            <div class="py-5 pr-6 border-r border-white/[0.08]">
+              <div class="text-2xl font-bold tracking-tight text-white font-mono">90°</div>
+              <div class="text-[10px] tracking-[0.15em] uppercase text-white/60 mt-1">Edge Precision</div>
+            </div>
+            <div class="py-5 px-6 border-r border-white/[0.08]">
+              <div class="text-2xl font-bold tracking-tight text-white font-mono">0.0</div>
+              <div class="text-[10px] tracking-[0.15em] uppercase text-white/60 mt-1">Crack Tolerance</div>
+            </div>
+            <div class="py-5 pl-6">
+              <div class="text-2xl font-bold tracking-tight text-white font-mono">90+</div>
+              <div class="text-[10px] tracking-[0.15em] uppercase text-white/60 mt-1">Material Lines</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Hero Image -->
+        <div class="relative lg:h-[100dvh] h-[50vh] overflow-hidden border border-white/[0.08] anim-fadein" style="animation-delay: 0.4s">
+          <img
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=85&auto=format&fit=crop"
+            alt="Ultra-premium interior with geometric depth and sharp architectural angles"
+            class="absolute inset-0 w-full h-full object-cover grayscale brightness-[0.6] contrast-[1.2]"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <!-- Corner accent marks -->
+          <div class="absolute top-4 left-4 w-8 h-8 border-t border-l border-white/20"></div>
+          <div class="absolute top-4 right-4 w-8 h-8 border-t border-r border-white/20"></div>
+          <div class="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-white/20"></div>
+          <div class="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-white/20"></div>
+          <!-- Center reticle -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+            <div class="w-16 h-16 border border-white/10 relative">
+              <div class="absolute top-1/2 left-0 w-full h-px bg-white/10"></div>
+              <div class="absolute top-0 left-1/2 w-px h-full bg-white/10"></div>
+            </div>
+          </div>
+          <!-- Overlay text -->
+          <div class="absolute bottom-1 left-6 right-6">
+            <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-white">
+              REF: TT90-HERO-001 / Interior Spatial Render / Classified Material Preview
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- BENTO INVENTORY MATRIX -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="inventory" class="relative border-b border-white/[0.08]">
+    <!-- Section header -->
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 py-16 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <div class="section-label mb-4">
+            <span class="inline-block w-8 h-px bg-white/20 mr-3 align-middle"></span>
+            Section 02 — Material Index
+          </div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-[-0.02em] uppercase leading-[0.95]">
+            THE FINISH<br/>
+           <span class="text-white/80">LIBRARY</span>
+          </h2>
+        </div>
+        <p class="text-sm text-white/60 max-w-sm leading-relaxed font-light md:text-right">
+          A curated collection of seamless architectural finishes, high-end textures, and structural essentials. Crafted for luxury residential spaces and premium corporate environments that demand absolute perfection in every detail.
+        </p>
+      </div>
+    </div>
+
+    <!-- Desktop Grid Container -->
+    <div id="bento-desktop" class="hidden lg:grid bento-grid bento-section bg-void-deep border-t border-white/[0.08]">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Mobile Dual-Track Reel Container -->
+    <div id="bento-mobile" class="lg:hidden flex flex-col overflow-hidden bg-void-deep border-t border-white/[0.08] py-6 gap-6 relative">
+      <!-- Track A -->
+      <div class="relative w-full flex">
+        <div id="track-a" class="flex w-max animate-marquee-left gap-4 pl-4">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+      <!-- Track B -->
+      <div class="relative w-full flex">
+        <div id="track-b" class="flex w-max animate-marquee-right gap-4 pr-4">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+      
+      <!-- Viewport Center Guide (for debugging/visual reference, optional but helpful) -->
+      <!-- <div class="absolute top-0 bottom-0 left-1/2 w-px bg-white/20 z-50 pointer-events-none -translate-x-1/2"></div> -->
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- B2B CONTACT / SAMPLE BOX FORM -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="contact" class="relative blueprint-grid">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 py-20 md:py-28 lg:py-36">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+        <!-- LEFT: Copy -->
+        <div>
+          <div class="section-label mb-6">
+            <span class="inline-block w-8 h-px bg-white/20 mr-3 align-middle"></span>
+            Section 03 — B2B Enquiry
+          </div>
+
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-[-0.02em] uppercase leading-[0.95] mb-6">
+            Get In<br/>
+            <span class="text-white/80">Touch</span>
+          </h2>
+
+          <p class="text-sm text-white/60 leading-relaxed max-w-md font-light tracking-wide mb-10">
+            Connect with our architectural materials consultants. We provide technical support, custom material orders, and specification assistance for your interior projects.
+          </p>
+
+          <!-- Info cards -->
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="border border-white/[0.08] p-8 md:p-10 lg:p-12 relative">
+          <!-- Corner accents -->
+          <div class="absolute -top-px -left-px w-6 h-6 border-t-2 border-l-2 border-white/30"></div>
+          <div class="absolute -top-px -right-px w-6 h-6 border-t-2 border-r-2 border-white/30"></div>
+          <div class="absolute -bottom-px -left-px w-6 h-6 border-b-2 border-l-2 border-white/30"></div>
+          <div class="absolute -bottom-px -right-px w-6 h-6 border-b-2 border-r-2 border-white/30"></div>
+
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 mb-8">
+            Form Ref: TT90-CONTACT-001
+          </div>
+
+          <form id="sample-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+            <div>
+              <label for="studio-name" class="block text-[10px] tracking-[0.2em] uppercase text-white/70 mb-3 font-medium">Name</label>
+              <input type="text" id="studio-name" name="studioName" required class="form-input" placeholder="e.g. Morpheus Interiors" autocomplete="organization" />
+            </div>
+
+            <div>
+              <label for="corp-email" class="block text-[10px] tracking-[0.2em] uppercase text-white/70 mb-3 font-medium">Email</label>
+              <input type="email" id="corp-email" name="corpEmail" required class="form-input" placeholder="studio@domain.com" autocomplete="email" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-[10px] tracking-[0.2em] uppercase text-white/70 mb-3 font-medium">Your Message</label>
+              <textarea id="message" name="message" required rows="4" class="form-input resize-none" placeholder="How can we help you?"></textarea>
+            </div>
+
+            <div class="pt-4">
+              <button type="submit" id="submit-btn" class="btn-submit w-full py-4 border border-white/30 text-xs tracking-[0.25em] uppercase text-white font-semibold bg-transparent cursor-pointer">
+                Submit Enquiry
+              </button>
+            </div>
+
+            <p class="text-[10px] text-white/40 tracking-wide text-center font-mono mt-4">
+              Verified B2B enquiries only. Response within 48 business hours.
+            </p>
+          </form>
+
+          <!-- Success state (hidden by default) -->
+          <div id="form-success" class="hidden text-center py-12">
+            <div class="w-16 h-16 border border-white/20 mx-auto mb-6 flex items-center justify-center">
+              <span class="text-2xl text-white">✓</span>
+            </div>
+            <p class="text-sm tracking-[0.15em] uppercase text-white/90 font-medium">Message Sent</p>
+            <p class="text-xs text-white/60 mt-3 font-mono">We will get back to you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <footer id="footer" class="border-t border-white/[0.08]">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-7 h-7 border border-white/20 flex items-center justify-center">
+            <span class="text-[9px] font-mono font-medium tracking-wider text-white/80">90</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold tracking-[0.15em] uppercase text-white/80">The Theme 90°</span>
+            <span class="block text-[10px] text-white/50 tracking-[0.1em] mt-0.5">An interior designing store.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#hero" class="text-[10px] tracking-[0.15em] uppercase text-white/60 hover:text-white/90 transition-colors duration-300">Home</a>
+          <a href="#inventory" class="text-[10px] tracking-[0.15em] uppercase text-white/60 hover:text-white/90 transition-colors duration-300">Materials</a>
+          <a href="#contact" class="text-[10px] tracking-[0.15em] uppercase text-white/60 hover:text-white/90 transition-colors duration-300">Contact</a>
+        </div>
+
+        <p class="font-mono text-[10px] text-white/40 tracking-wider">
+          © 2026 The Theme 90°. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- GSAP and DotGrid Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/InertiaPlugin.min.js"></script>
+  <script src="./dotgrid.js"></script>
+  <!-- Main Script -->
+  <script src="./script.js"></script>
+
+</body>
+</html>
